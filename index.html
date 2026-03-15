@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arc.Studio — Responsive Navigation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="nav" role="banner">
+    <div class="nav__inner">
+
+      <a href="#" class="nav__logo">Arc<span>.</span>Studio</a>
+
+      <ul class="nav__links" role="list">
+        <li><a href="#" class="is-active" onclick="setActive(event, this)">Work</a></li>
+        <li><a href="#" onclick="setActive(event, this)">Services</a></li>
+        <li><a href="#" onclick="setActive(event, this)">About</a></li>
+        <li><a href="#" onclick="setActive(event, this)">Journal</a></li>
+        <li><a href="#" onclick="setActive(event, this)">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button class="btn btn--ghost">Sign in</button>
+        <button class="btn btn--solid">Get started</button>
+      </div>
+
+      <button
+        class="nav__hamburger"
+        id="hamburger"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="drawer"
+        onclick="toggleDrawer()"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <nav class="nav__drawer" id="drawer" aria-label="Mobile navigation">
+    <div class="nav__drawer-inner">
+      <ul class="nav__drawer-links" role="list">
+        <li><a href="#" class="is-active" onclick="setMobileActive(event, this)">Work</a></li>
+        <li><a href="#" onclick="setMobileActive(event, this)">Services</a></li>
+        <li><a href="#" onclick="setMobileActive(event, this)">About</a></li>
+        <li><a href="#" onclick="setMobileActive(event, this)">Journal</a></li>
+        <li><a href="#" onclick="setMobileActive(event, this)">Contact</a></li>
+      </ul>
+      <div class="nav__drawer-actions">
+        <button class="btn btn--ghost">Sign in</button>
+        <button class="btn btn--solid">Get started</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Demo Content -->
+  <main class="page" id="main">
+    <section class="hero">
+      <p class="hero__eyebrow">Selected Work — 2024</p>
+      <h1 class="hero__title">Design that moves <em>people</em> forward.</h1>
+      <p class="hero__sub">
+        We craft brand identities, digital products, and spatial experiences
+        for founders and teams who care deeply about how things look and feel.
+      </p>
+    </section>
+
+    <div class="grid">
+      <div class="card">
+        <span class="card__tag">Branding</span>
+        <h2 class="card__title">Maison Verdure</h2>
+        <p class="card__body">Full identity system and packaging for a Parisian concept store launching across three cities.</p>
+      </div>
+      <div class="card">
+        <span class="card__tag">Product Design</span>
+        <h2 class="card__title">Kora Finance</h2>
+        <p class="card__body">End-to-end dashboard design and design system for a B2B fintech startup serving 40k users.</p>
+      </div>
+      <div class="card">
+        <span class="card__tag">Spatial</span>
+        <h2 class="card__title">Onyx Pavilion</h2>
+        <p class="card__body">Environmental graphics, wayfinding, and spatial identity for a mixed-use cultural venue.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const drawer    = document.getElementById('drawer');
+
+    function toggleDrawer() {
+      const isOpen = drawer.classList.toggle('is-open');
+      hamburger.classList.toggle('is-open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    }
+
+    // Close drawer when clicking outside
+    document.addEventListener('click', function(e) {
+      if (!drawer.contains(e.target) && !hamburger.contains(e.target)) {
+        drawer.classList.remove('is-open');
+        hamburger.classList.remove('is-open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Close drawer on resize back to desktop
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 768) {
+        drawer.classList.remove('is-open');
+        hamburger.classList.remove('is-open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    function setActive(e, el) {
+      e.preventDefault();
+      document.querySelectorAll('.nav__links a').forEach(a => a.classList.remove('is-active'));
+      el.classList.add('is-active');
+    }
+
+    function setMobileActive(e, el) {
+      e.preventDefault();
+      document.querySelectorAll('.nav__drawer-links a').forEach(a => a.classList.remove('is-active'));
+      el.classList.add('is-active');
+    }
+  </script>
+
+</body>
+</html>
